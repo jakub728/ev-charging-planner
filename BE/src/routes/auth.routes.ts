@@ -106,6 +106,7 @@ authRouter.post("/login", async (req, res, next) => {
       httpOnly: true,
       secure: true,
       sameSite: "none",
+      path: "/",
       maxAge: 60 * 60 * 1000,
     });
 
@@ -120,7 +121,12 @@ authRouter.post("/login", async (req, res, next) => {
 // https://ev.sulisz.pl/api/auth/logout
 //? WYLOGOWANIE UŻYTKOWNIKA
 authRouter.post("/logout", (_req, res) => {
-  res.clearCookie("token");
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: "/",
+  });
   res.json({ message: "Wylogowano" });
 });
 
