@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Charger {
+  id           String   @id @default(cuid())
+  name         String
+  location     String
+  createdAt    DateTime @default(now())
+
+  reservations Reservation[]
+
+  @@map("chargers")
+}
+
+model Reservation {
+  id          String   @id @default(cuid())
+  username    String
+  charger     Charger  @relation(fields: [chargerId], references: [id])
+  chargerId   String
+  start       DateTime
+  end         DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([chargerId, start, end])
+
+  @@map("reservations")
+}
