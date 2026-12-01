@@ -4,7 +4,7 @@ import {
   calculateDayEnergyMix,
   findBestChargingWindow,
   type DayEnergyMix,
-} from "../utils/enegry.helper";
+} from "../utils/enegry.helper.js";
 
 const energyRouter = Router();
 

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { prisma } from "../db/prisma";
+import { prisma } from "../db/prisma.js";
 
 const chargerRouter = Router();
 

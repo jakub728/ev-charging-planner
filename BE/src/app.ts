@@ -1,11 +1,11 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { errorHandler } from "./middlewares/errorHandler";
-import energyRouter from "./routes/energy.routes";
-import chargerRouter from "./routes/charger.routes";
-import reservationRouter from "./routes/reservation.routes";
-import authRouter from "./routes/auth.routes";
+import { errorHandler } from "./middlewares/errorHandler.js";
+import energyRouter from "./routes/energy.routes.js";
+import chargerRouter from "./routes/charger.routes.js";
+import reservationRouter from "./routes/reservation.routes.js";
+import authRouter from "./routes/auth.routes.js";
 
 const app = express();
 app.use(

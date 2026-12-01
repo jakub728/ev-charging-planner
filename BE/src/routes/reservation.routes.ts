@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { prisma } from "../db/prisma";
-import { requireAuth } from "../middlewares/auth";
+import { prisma } from "../db/prisma.js";
+import { requireAuth } from "../middlewares/auth.js";
 
 const reservationRouter = Router();
 
