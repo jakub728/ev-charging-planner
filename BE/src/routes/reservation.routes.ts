@@ -4,7 +4,7 @@ import { requireAuth } from "../middlewares/auth.js";
 
 const reservationRouter = Router();
 
-// /api/reservation/my
+// https://ev.sulisz.pl/api/reservation/my
 //? REZERWACJE ZALOGOWANEGO UŻYTKOWNIKA
 reservationRouter.get("/my", requireAuth, async (_req, res, next) => {
   try {
@@ -22,7 +22,7 @@ reservationRouter.get("/my", requireAuth, async (_req, res, next) => {
   }
 });
 
-// /api/reservation/add
+// https://ev.sulisz.pl/api/reservation/add
 //? UTWORZENIE REZERWACJI
 reservationRouter.post("/add", requireAuth, async (_req, res, next) => {
   try {
@@ -93,7 +93,7 @@ reservationRouter.post("/add", requireAuth, async (_req, res, next) => {
   }
 });
 
-// /api/reservation/delete/:reservationId
+// https://ev.sulisz.pl/api/reservation/delete/:reservationId
 //? ANULOWANIE REZERWACJI
 reservationRouter.delete(
   "/delete/:reservationId",

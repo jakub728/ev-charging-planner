@@ -2,10 +2,28 @@ import { Router } from "express";
 import { prisma } from "../db/prisma.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { requireAuth } from "../middlewares/auth.js";
 
 const authRouter = Router();
 
-// /api/auth/register
+authRouter.get("/me", requireAuth, async (req, res) => {
+  const user = await prisma.user.findUnique({
+    where: { id: req.userId },
+    select: {
+      id: true,
+      username: true,
+      createdAt: true,
+    },
+  });
+
+  if (!user) {
+    return res.status(404).json({ error: "Użytkownik nie istnieje." });
+  }
+
+  res.json({ user });
+});
+
+// https://ev.sulisz.pl/api/auth/register
 //? REJESTRACJA UŻYTKOWNIKA
 authRouter.post("/register", async (req, res, next) => {
   try {
@@ -35,7 +53,7 @@ authRouter.post("/register", async (req, res, next) => {
   }
 });
 
-// /api/auth/login
+// https://ev.sulisz.pl/api/auth/login
 //? LOGOWANIE UŻYTKOWNIKA
 authRouter.post("/login", async (req, res, next) => {
   try {

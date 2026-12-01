@@ -13,7 +13,7 @@ const API_URL = "https://api.carbonintensity.org.uk";
 const DAY_LABELS = ["Dziś", "Jutro", "Pojutrze"];
 
 
-// /api/energy/mix 
+// https://ev.sulisz.pl/api/energy/mix 
 //? POBIERANIE MIESZANKI ENERGII DLA 3 DNI
 energyRouter.get("/mix", async (_req, res, next) => {
   try {
@@ -50,7 +50,7 @@ energyRouter.get("/mix", async (_req, res, next) => {
   }
 });
 
-// /api/energy/window/:hour
+// https://ev.sulisz.pl/api/energy/window/:hour
 //? POBIERANIE NAJLEPSZEGO OKNA CZASOWEGO DLA ŁADOWANIA
 energyRouter.get("/window/:hour", async (req, res, next) => {
   try {

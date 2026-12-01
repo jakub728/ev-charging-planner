@@ -3,7 +3,7 @@ import { prisma } from "../db/prisma.js";
 
 const chargerRouter = Router();
 
-// /api/charger/
+// https://ev.sulisz.pl/api/charger/
 //? WSZYSTKIE ŁADOWARKI
 chargerRouter.get("/", async (_req, res) => {
   const chargers = await prisma.charger.findMany();
@@ -34,7 +34,7 @@ chargerRouter.get("/:chargerId", async (_req, res) => {
   res.json(charger);
 });
 
-// /api/charger/seed
+// https://ev.sulisz.pl/api/charger/seed
 //? SEED ŁADOWAREK
 chargerRouter.post("/seed", async (_req, res, next) => {
   try {
