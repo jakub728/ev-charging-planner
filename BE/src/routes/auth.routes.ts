@@ -6,6 +6,8 @@ import { requireAuth } from "../middlewares/auth.js";
 
 const authRouter = Router();
 
+// https://ev.sulisz.pl/api/auth/me
+//? DANE O UŻYTKOWNIKU
 authRouter.get("/me", requireAuth, async (req, res) => {
   const user = await prisma.user.findUnique({
     where: { id: req.userId },
@@ -37,7 +39,7 @@ authRouter.post("/register", async (req, res, next) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await prisma.user.create({
+    await prisma.user.create({
       data: {
         username,
         password: hashedPassword,
@@ -45,8 +47,7 @@ authRouter.post("/register", async (req, res, next) => {
     });
 
     res.status(201).json({
-      id: user.id,
-      username: user.username,
+      message: "Użytkownik został zarejestrowany",
     });
   } catch (error) {
     next(error);
@@ -61,7 +62,7 @@ authRouter.post("/login", async (req, res, next) => {
 
     if (!username || !password) {
       return res.status(400).json({
-        message: "Username i hasło są wymagane",
+        message: "Nazwa użytkownika i hasło są wymagane",
       });
     }
 
@@ -109,14 +110,18 @@ authRouter.post("/login", async (req, res, next) => {
     });
 
     res.json({
-      user: {
-        id: user.id,
-        username: user.username,
-      },
+      message: "Zalogowano pomyślnie",
     });
   } catch (error) {
     next(error);
   }
+});
+
+// https://ev.sulisz.pl/api/auth/logout
+//? WYLOGOWANIE UŻYTKOWNIKA
+authRouter.post("/logout", (_req, res) => {
+  res.clearCookie("token");
+  res.json({ message: "Wylogowano" });
 });
 
 export default authRouter;
