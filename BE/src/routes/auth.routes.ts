@@ -1,0 +1,104 @@
+import { Router } from "express";
+import { prisma } from "../db/prisma";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+
+const authRouter = Router();
+
+// /api/auth/register
+//? REJESTRACJA UŻYTKOWNIKA
+authRouter.post("/register", async (req, res, next) => {
+  try {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+      return res.status(400).json({
+        message: "Username i hasło są wymagane",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await prisma.user.create({
+      data: {
+        username,
+        password: hashedPassword,
+      },
+    });
+
+    res.status(201).json({
+      id: user.id,
+      username: user.username,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// /api/auth/login
+//? LOGOWANIE UŻYTKOWNIKA
+authRouter.post("/login", async (req, res, next) => {
+  try {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+      return res.status(400).json({
+        message: "Username i hasło są wymagane",
+      });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: {
+        username,
+      },
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Nieprawidłowa nazwa użytkownika lub hasło",
+      });
+    }
+
+    const isPasswordCorrect = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordCorrect) {
+      return res.status(401).json({
+        message: "Nieprawidłowa nazwa użytkownika lub hasło",
+      });
+    }
+
+    const jwtSecret = process.env.JWT_SECRET;
+
+    if (!jwtSecret) {
+      throw new Error("Brak Tokena w zmiennej środowiskowej");
+    }
+
+    const token = jwt.sign(
+      {
+        userId: user.id,
+      },
+      jwtSecret,
+      {
+        expiresIn: "1h",
+      },
+    );
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+    });
+
+    res.json({
+      user: {
+        id: user.id,
+        username: user.username,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+export default authRouter;

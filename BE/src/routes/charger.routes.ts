@@ -3,15 +3,42 @@ import { prisma } from "../db/prisma";
 
 const chargerRouter = Router();
 
+// /api/charger/
+//? WSZYSTKIE ŁADOWARKI
 chargerRouter.get("/", async (_req, res) => {
-  const chargers = await prisma.chargers.findMany();
+  const chargers = await prisma.charger.findMany();
 
   res.json(chargers);
 });
 
+// /api/charger/:chargerId
+//? ŁADOWARKA PO ID
+chargerRouter.get("/:chargerId", async (_req, res) => {
+  const { chargerId } = _req.params;
+
+  const charger = await prisma.charger.findFirst({
+    where: {
+      id: chargerId,
+    },
+    include: {
+      reservations: true,
+    },
+  });
+
+  if (!charger) {
+    return res.status(404).json({
+      message: "Nie znaleziono ładowarki o podanym ID",
+    });
+  }
+
+  res.json(charger);
+});
+
+// /api/charger/seed
+//? SEED ŁADOWAREK
 chargerRouter.post("/seed", async (_req, res, next) => {
   try {
-    const chargers = await prisma.chargers.createManyAndReturn({
+    const chargers = await prisma.charger.createManyAndReturn({
       data: [
         {
           name: "Charger 1",

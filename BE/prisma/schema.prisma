@@ -8,10 +8,10 @@ datasource db {
 }
 
 model Charger {
-  id           String   @id @default(cuid())
-  name         String
-  location     String
-  createdAt    DateTime @default(now())
+  id        String   @id @default(cuid())
+  name      String
+  location  String
+  createdAt DateTime @default(now())
 
   reservations Reservation[]
 
@@ -19,15 +19,28 @@ model Charger {
 }
 
 model Reservation {
-  id          String   @id @default(cuid())
-  username    String
-  charger     Charger  @relation(fields: [chargerId], references: [id])
-  chargerId   String
-  start       DateTime
-  end         DateTime
-  createdAt   DateTime @default(now())
+  id        String @id @default(cuid())
+
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+
+  chargerId String
+  charger   Charger @relation(fields: [chargerId], references: [id])
+
+  start     DateTime
+  end       DateTime
+  createdAt DateTime @default(now())
 
   @@index([chargerId, start, end])
-
   @@map("reservations")
+}
+
+model User {
+  id           String @id @default(cuid())
+  username     String @unique
+  password     String
+
+  reservations Reservation[]
+
+  @@map("users")
 }
