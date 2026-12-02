@@ -61,7 +61,6 @@ npx prisma generate
 
 Ładowarki zostały dodane za pomocą POST https://ev.sulisz.pl/api/charger/seed
 
-
 ### Uruchomienie
 
 Wersja produkcyjna backendu działa na własnym serwerze pod domeną **https://ev.sulisz.pl** (API: `https://ev.sulisz.pl/api`).
@@ -154,7 +153,6 @@ npm run build    # build produkcyjny
 npm run preview  # podgląd buildu
 ```
 
-
 ### Strony
 
 | Ścieżka               | Opis                                    |
@@ -191,4 +189,11 @@ FE/
 └── tests/
     ├── setup.ts               # jest-dom + cleanup po każdym teście
     └── Reservation.test.tsx   # logowanie, ładowanie/błąd, lista, formularz, przeliczenie czasu UK → UTC
+```
+
+### Utwórz własne konto lub używaj konta testowego
+
+```
+username: Tester
+password: Hasło123
 ```
