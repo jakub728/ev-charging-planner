@@ -10,7 +10,10 @@ import authRouter from "./routes/auth.routes.js";
 const app = express();
 app.use(
   cors({
-    origin: ["https://ev-charging-planner-one.vercel.app"],
+    origin: [
+      "https://ev-charging-planner-one.vercel.app",
+      "http://localhost:5173",
+    ],
     credentials: true,
   }),
 );
