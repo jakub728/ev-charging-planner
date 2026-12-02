@@ -18,7 +18,7 @@ export function useCharger(chargerId: string | null | undefined) {
   return useQuery<ChargerWithReservations>({
     queryKey: ["charger", chargerId],
     queryFn: () => getChargerById(chargerId as string),
-    enabled: Boolean(chargerId),
+    enabled: !!chargerId,
     staleTime: 30 * 1000,
   });
 }

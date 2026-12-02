@@ -55,7 +55,7 @@ export default function Login() {
   };
 
   return (
-    <section>
+    <section className={styles.section}>
       <h1>{isRegister ? "Rejestracja" : "Logowanie"}</h1>
 
       <form onSubmit={handleSubmit}>

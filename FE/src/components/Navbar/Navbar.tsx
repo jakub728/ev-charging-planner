@@ -38,6 +38,7 @@ export default function Navbar({ isDark, onToggleTheme }: NavbarProps) {
           Najlepszy czas ładowania
         </NavLink>
 
+        
         <NavLink to="/reservation" className={styles.link}>
           Rezerwacja ładowarki
         </NavLink>

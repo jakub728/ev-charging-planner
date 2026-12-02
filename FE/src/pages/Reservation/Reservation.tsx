@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import styles from "./Reservation.module.css";
+import { useNavigate } from "react-router-dom";
+import { useCurrentUser } from "../../hooks/userHooks";
 import {
   useCreateReservation,
   useDeleteReservation,
@@ -50,6 +52,9 @@ export default function Reservation() {
   const [endDate, setEndDate] = useState<string>("");
   const [endTime, setEndTime] = useState<string>("");
   const [formError, setFormError] = useState<string | null>(null);
+  const navigate = useNavigate();
+
+  const { data: user } = useCurrentUser();
 
   const {
     data: chargers = [],
@@ -191,6 +196,20 @@ export default function Reservation() {
     return `${startFormatted} - ${endFormatted}`;
   }
 
+  if (!user) {
+    return (
+      <>
+        <h1 className={styles.pageTitle}>Zaloguj aby zarezerwować ładowarkę</h1>
+        <button
+          type="button"
+          className={styles.loginButton}
+          onClick={() => navigate("/login")}
+        >
+          Przejdź do logowania
+        </button>
+      </>
+    );
+  }
   if (isPending || isLoadingChargers) return <p>Ładowanie rezerwacji…</p>;
   if (isError) return <p>Błąd: {error.message}</p>;
 
@@ -342,7 +361,10 @@ export default function Reservation() {
               <li key={res.id} className={styles.listItem}>
                 <div className={styles.listInfo}>
                   <span className={styles.listCharger}>
-                    {res.charger?.name ?? res.chargerId}
+                    {res.charger?.name}
+                  </span>
+                  <span className={styles.listCharger}>
+                    {res.charger?.location}
                   </span>
                   <span className={styles.listRange}>
                     {formatReservationRange(res.start, res.end)}
