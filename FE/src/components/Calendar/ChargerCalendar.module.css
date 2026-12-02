@@ -1,0 +1,89 @@
+.calendarWrapper {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-h);
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.tzBadge {
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.calendar {
+  font-size: 0.875rem;
+}
+
+.buttonGroup {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.calendarWrapper .button {
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.calendarWrapper .button:hover {
+  border-color: var(--accent);
+}
+
+.calendarWrapper .buttonSelected,
+.calendarWrapper .buttonSelected:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.calendarWrapper .dayHeader {
+  padding: 8px 0;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.calendarWrapper .slotHeader {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendarWrapper .busyEvent {
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .calendarWrapper {
+    padding: 8px;
+  }
+}
