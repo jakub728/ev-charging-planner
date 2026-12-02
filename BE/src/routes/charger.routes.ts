@@ -36,29 +36,29 @@ chargerRouter.get("/:chargerId", async (_req, res) => {
 
 // https://ev.sulisz.pl/api/charger/seed
 //? SEED ŁADOWAREK
-chargerRouter.post("/seed", async (_req, res, next) => {
-  try {
-    const chargers = await prisma.charger.createManyAndReturn({
-      data: [
-        {
-          name: "Charger 1",
-          location: "Londyn, Północ",
-        },
-        {
-          name: "Charger 2",
-          location: "Londyn, Południe",
-        },
-        {
-          name: "Charger 3",
-          location: "Kraków, Wschód",
-        },
-      ],
-    });
+// chargerRouter.post("/seed", async (_req, res, next) => {
+//   try {
+//     const chargers = await prisma.charger.createManyAndReturn({
+//       data: [
+//         {
+//           name: "Charger 1",
+//           location: "Londyn, Północ",
+//         },
+//         {
+//           name: "Charger 2",
+//           location: "Londyn, Południe",
+//         },
+//         {
+//           name: "Charger 3",
+//           location: "Kraków, Wschód",
+//         },
+//       ],
+//     });
 
-    res.status(201).json(chargers);
-  } catch (error) {
-    next(error);
-  }
-});
+//     res.status(201).json(chargers);
+//   } catch (error) {
+//     next(error);
+//   }
+// });
 
 export default chargerRouter;

@@ -6,7 +6,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
 
   if (!token) {
     return res.status(401).json({
-      message: "Musisz byćzalogowany",
+      message: "Musisz być zalogowany",
     });
   }
 
